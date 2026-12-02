@@ -231,3 +231,4 @@ html.fs-xlarge #weekGrid { grid-template-columns: repeat(2, 1fr); }
 html.fs-large .hero-badges, html.fs-xlarge .hero-badges { display: none; }
 html.fs-xlarge .tabs-inner button { padding: .75rem 1.25rem; }
 html.fs-large .chat-window, html.fs-xlarge .chat-window { inset: 0; width: 100%; height: 100dvh; border-radius: 0; }
+ 
