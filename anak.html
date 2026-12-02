@@ -8,15 +8,6 @@
 </head>
 <body>
 
-<!-- A11Y BAR (Ditambahkan agar sama dengan web ortu) -->
-<div class="a11y-bar">
-  <span>Ukuran teks:</span>
-  <button data-fs="normal" class="active" onclick="setFont('normal',this)">Normal</button>
-  <button data-fs="large" onclick="setFont('large',this)">Besar</button>
-  <button data-fs="xlarge" onclick="setFont('xlarge',this)">Sangat Besar</button>
-  <button onclick="toggleContrast(this)">Kontras Tinggi</button>
-</div>
-
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-brand">
@@ -33,7 +24,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="nim">NIM</label>
-          <input type="text" id="nim" placeholder="Masukkan NIM" required />
+          <input type="text" id="nim" placeholder="" required />
         </div>
         <div class="form-group">
           <label for="password">Kata Sandi</label>
@@ -55,9 +46,8 @@
       <div class="brand">
         <div class="brand-logo">FT</div>
         <div>
-          <!-- Tulisan Raka & NIM dihapus, diganti sub-judul statis -->
           <h1>RUMAH FT UI</h1>
-          <p>Ruang Anak · Kendali penuh atas privasimu</p>
+          <p id="studentLine">—</p>
         </div>
       </div>
       <button class="header-logout" onclick="handleLogout()">Keluar</button>
@@ -86,7 +76,7 @@
   <main>
     <section class="panel active" id="beranda">
       <div class="section-title">
-        <h2>Halo, Mahasiswa 👋</h2> <!-- Tulisan welcomeName dihapus agar statis -->
+        <h2>Halo, <span id="welcomeName">—</span> 👋</h2>
         <p>Ringkasan apa yang saat ini kamu bagikan ke orang tua.</p>
       </div>
       <div class="grid grid-3" id="shareSummaryGrid"></div>
