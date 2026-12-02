@@ -1,14 +1,16 @@
 const STORAGE_KEY = 'ftui_shared_data';
 
 /* --- A11Y & UI --- */
-function setFont(size, btn) {
-  document.body.classList.remove('large-text', 'xlarge-text');
-  if (size === 'large') document.body.classList.add('large-text');
-  if (size === 'xlarge') document.body.classList.add('xlarge-text');
+window.setFont = function(size, btn) {
+  const root = document.documentElement;
+  root.classList.remove('fs-large', 'fs-xlarge');
+  if (size === 'large') root.classList.add('fs-large');
+  if (size === 'xlarge') root.classList.add('fs-xlarge');
+  
   document.querySelectorAll('.a11y-bar button[data-fs]').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  try { localStorage.setItem('ftui_font', size); } catch(e) {}
 }
-
 function toggleContrast(btn) {
   document.body.classList.toggle('high-contrast');
   if (btn) btn.classList.toggle('active');
