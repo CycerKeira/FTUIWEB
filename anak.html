@@ -3,17 +3,26 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FTUI Student Companion — Ruang Anak</title>
+<title>RUMAH FT UI — Ruang Anak</title>
 <link rel="stylesheet" href="anak.css" />
 </head>
 <body>
+
+<!-- A11Y BAR (Ditambahkan agar sama dengan web ortu) -->
+<div class="a11y-bar">
+  <span>Ukuran teks:</span>
+  <button data-fs="normal" class="active" onclick="setFont('normal',this)">Normal</button>
+  <button data-fs="large" onclick="setFont('large',this)">Besar</button>
+  <button data-fs="xlarge" onclick="setFont('xlarge',this)">Sangat Besar</button>
+  <button onclick="toggleContrast(this)">Kontras Tinggi</button>
+</div>
 
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-brand">
       <div class="brand-logo">FT</div>
       <div>
-        <h1>FTUI Student Companion</h1>
+        <h1>RUMAH FT UI</h1>
         <p>Ruang Anak · Kendali penuh atas privasimu</p>
       </div>
     </div>
@@ -24,7 +33,7 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="nim">NIM</label>
-          <input type="text" id="nim" placeholder="2306212345" required />
+          <input type="text" id="nim" placeholder="Masukkan NIM" required />
         </div>
         <div class="form-group">
           <label for="password">Kata Sandi</label>
@@ -46,8 +55,9 @@
       <div class="brand">
         <div class="brand-logo">FT</div>
         <div>
-          <h1>FTUI Student Companion</h1>
-          <p id="studentLine">—</p>
+          <!-- Tulisan Raka & NIM dihapus, diganti sub-judul statis -->
+          <h1>RUMAH FT UI</h1>
+          <p>Ruang Anak · Kendali penuh atas privasimu</p>
         </div>
       </div>
       <button class="header-logout" onclick="handleLogout()">Keluar</button>
@@ -76,7 +86,7 @@
   <main>
     <section class="panel active" id="beranda">
       <div class="section-title">
-        <h2>Halo, <span id="welcomeName">—</span> 👋</h2>
+        <h2>Halo, Mahasiswa 👋</h2> <!-- Tulisan welcomeName dihapus agar statis -->
         <p>Ringkasan apa yang saat ini kamu bagikan ke orang tua.</p>
       </div>
       <div class="grid grid-3" id="shareSummaryGrid"></div>
