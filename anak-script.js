@@ -12,9 +12,9 @@ const PRIVACY_LABELS = [
 ];
 
 const DEFAULT_DATA = {
-  student: { name: 'Raka Pratama', nim: '2306212345' },
+  student: { name: 'Mahasiswa', nim: '-' },
   privacy: { attendance: true, taskLoad: true, sleep: true, mood: true, liveActivity: true, activities: true, matkul: true },
-  live: { shared: true, status: 'Di kelas — Kalkulus II', since: Date.now() },
+  live: { shared: true, status: 'Di kelas', since: Date.now() },
   matkul: [
     { id: 'm1', nama: 'Kalkulus II', hari: 'Senin', mulai: '08:00', selesai: '10:00', dosen: 'Dr. Budi', ruang: 'MRPQ 301' }
   ],
@@ -30,24 +30,29 @@ const DEFAULT_DATA = {
 
 let currentData = null;
 
-// FUNGSI LOAD YANG DIPERBAIKI (AUTO-FIX DATA LAMA)
+// FUNGSI LOAD DENGAN PENGAMAN ANTI-ERROR
 function loadData() {
-  let raw = localStorage.getItem(STORAGE_KEY);
-  if (!raw) {
+  try {
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+    
+    let parsed = JSON.parse(raw);
+    let fixedData = { ...DEFAULT_DATA, ...parsed };
+    fixedData.activities = { ...DEFAULT_DATA.activities, ...(parsed.activities || {}) };
+    fixedData.privacy = { ...DEFAULT_DATA.privacy, ...(parsed.privacy || {}) };
+    fixedData.selfReport = { ...DEFAULT_DATA.selfReport, ...(parsed.selfReport || {}) };
+    fixedData.stats = { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) };
+    
+    return fixedData;
+  } catch (error) {
+    // Jika data rusak, otomatis reset ke default agar web tidak crash
+    console.warn("Data rusak, mereset ke data default.");
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
     return JSON.parse(JSON.stringify(DEFAULT_DATA));
   }
-  
-  let parsed = JSON.parse(raw);
-  
-  // Menggabungkan data lama dengan data default agar tidak error
-  let fixedData = { ...DEFAULT_DATA, ...parsed };
-  fixedData.activities = { ...DEFAULT_DATA.activities, ...(parsed.activities || {}) };
-  fixedData.privacy = { ...DEFAULT_DATA.privacy, ...(parsed.privacy || {}) };
-  fixedData.selfReport = { ...DEFAULT_DATA.selfReport, ...(parsed.selfReport || {}) };
-  fixedData.stats = { ...DEFAULT_DATA.stats, ...(parsed.stats || {}) };
-  
-  return fixedData;
 }
 
 function saveData(data) {
@@ -62,22 +67,30 @@ function saveData(data) {
 document.addEventListener('DOMContentLoaded', () => {
   currentData = loadData();
   
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    sessionStorage.setItem('isLoggedIn', 'true');
-    showDashboard();
-  });
+  // Listener Login Form
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sessionStorage.setItem('isLoggedIn', 'true');
+      showDashboard();
+    });
+  }
 
+  // Navigasi Tab
   document.querySelectorAll('.tabs-inner button').forEach(btn => {
     btn.addEventListener('click', (e) => {
       document.querySelectorAll('.tabs-inner button').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      e.target.classList.add('active');
-      const panel = document.getElementById(e.target.dataset.panel);
+      
+      // Gunakan currentTarget agar jika yang diklik teks/icon di dalam tombol, tetap terbaca
+      e.currentTarget.classList.add('active');
+      const panel = document.getElementById(e.currentTarget.dataset.panel);
       if(panel) panel.classList.add('active');
     });
   });
 
+  // Cek sesi login
   if (sessionStorage.getItem('isLoggedIn') === 'true') showDashboard();
 });
 
@@ -88,8 +101,6 @@ function showDashboard() {
 }
 
 function renderAll() {
-  document.getElementById('welcomeName').textContent = currentData.student.name.split(' ')[0];
-  document.getElementById('studentLine').textContent = `${currentData.student.name} · ${currentData.student.nim}`;
   document.getElementById('liveValue').textContent = currentData.live.status;
   document.getElementById('sleepValue').textContent = currentData.selfReport.sleepHours;
   document.getElementById('stressValue').textContent = currentData.selfReport.stress;
@@ -146,19 +157,16 @@ window.scrollToPanel = (id) => {
   if (tabBtn) tabBtn.click();
 };
 
-// --- JADWAL MATKUL (TAMPILAN KALENDER SENIN - MINGGU) ---
 function renderMatkul() {
   const calendar = document.getElementById('matkulGrid');
   const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
   
   let html = '';
   days.forEach(day => {
-    // Filter data sesuai hari
     const items = currentData.matkul
       .filter(m => m.hari === day)
       .sort((a, b) => a.mulai.localeCompare(b.mulai));
     
-    // Buat kartu-kartu matkul
     let cards = items.map(m => `
       <div class="calendar-item">
         <strong>${m.nama}</strong>
@@ -173,7 +181,6 @@ function renderMatkul() {
       cards = '<div style="text-align:center; font-size:0.75rem; color:#999; margin-top:20px;">Kosong</div>';
     }
 
-    // Bungkus jadi kolom hari
     html += `
       <div class="calendar-day">
         <div class="calendar-day-header">${day}</div>
@@ -220,7 +227,6 @@ window.deleteMatkul = (id) => {
   }
 };
 
-// --- KEGIATAN (TAMBAH & HAPUS) ---
 function renderKegiatan() {
   const grid = document.getElementById('kegiatanGrid');
   const cats = [
@@ -292,7 +298,6 @@ window.deleteActivity = (cat, id) => {
     }
 };
 
-// --- STATUS LIVE ---
 function renderStatusPicker() {
   const picker = document.getElementById('statusPicker');
   const statuses = [
@@ -333,7 +338,6 @@ window.toggleLiveSharing = () => {
   showToast(currentData.live.shared ? '▶️ Berbagi diaktifkan' : '⏸️ Berbagi dihentikan');
 };
 
-// --- SELF REPORT ---
 function renderSelfReport() {
   const sleepRange = document.getElementById('sleepRange');
   const stressRange = document.getElementById('stressRange');
