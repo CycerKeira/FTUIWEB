@@ -6,10 +6,12 @@
   --radius: 16px; --radius-sm: 10px;
 }
 
-/* ===== UKURAN TEKS ===== */
-html { font-size: 17px; -webkit-text-size-adjust: 100%; }
-html.fs-large { font-size: 22px; }
-html.fs-xlarge { font-size: 28px; }
+/* ===== UKURAN TEKS ===== 
+   Normal: 15px | Besar: 18px | Sangat Besar: 22px 
+*/
+html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+html.fs-large { font-size: 18px; }
+html.fs-xlarge { font-size: 22px; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; overflow-x: hidden; }
@@ -38,7 +40,7 @@ body.high-contrast .input-wrap input, body.high-contrast .chat-input-wrap input 
 .a11y-bar button:hover { background: rgba(255,255,255,.1); }
 .a11y-bar button.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
 
-/* ===== LOGIN (Tampilan Mobile Default) ===== */
+/* ===== LOGIN ===== */
 #loginScreen { display: flex; flex-direction: column; background: var(--bg); width: 100%; }
 #loginScreen.hidden { display: none; }
 .form-panel { order: -1; display: flex; align-items: center; justify-content: center; padding: 1.5rem 1rem; width: 100%; }
@@ -113,11 +115,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
 .section-title h2 { font-size: 1.4rem; margin-bottom: .35rem; line-height: 1.3; }
 .section-title p { color: var(--muted); font-size: .95rem; }
 
-/* ===== GRID & CARDS (Mobile Default: 1 Kolom) ===== */
+/* ===== GRID & CARDS (Mobile Default) ===== */
 .grid { display: grid; gap: .85rem; width: 100%; }
 .grid-2 { grid-template-columns: 1fr; }
 .grid-3 { grid-template-columns: 1fr; }
-.grid-4 { grid-template-columns: 1fr; } /* Di HP jadi 1 kolom biar ga sempit */
+.grid-4 { grid-template-columns: 1fr; } 
 .card { background: var(--card); border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); border: 1px solid var(--border); overflow-wrap: anywhere; }
 .card h3 { font-size: 1.05rem; margin-bottom: .5rem; }
 .card p { font-size: .95rem; color: var(--muted); }
@@ -128,7 +130,6 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
 .icon { width: 2.6rem; height: 2.6rem; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: .75rem; }
 .icon.gold { background: #FFF3C4; } .icon.green { background: #CDEBD8; } .icon.blue { background: #D6E7F5; } .icon.yellow { background: #FFF3C4; }
 
-/* Ritme Grid di HP (Dibuat 4 kolom agar teks tidak gepeng) */
 #weekGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; text-align: center; font-size: .9rem; margin-top: 1rem; }
 #weekGrid > div { padding: .8rem .2rem; border-radius: 8px; }
 
@@ -159,7 +160,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
 .accordion-body { max-height: 0; overflow: hidden; transition: max-height .25s ease; padding: 0 1rem; font-size: .95rem; color: var(--muted); }
 .accordion-item.open .accordion-body { max-height: 80rem; padding-bottom: 1rem; }
 
-/* ===== CHATBOT (Mobile: Layar Penuh) ===== */
+/* ===== CHATBOT ===== */
 .chat-fab { position: fixed; bottom: 1rem; right: 1rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--navy); color: white; border: none; font-size: 1.6rem; box-shadow: var(--shadow); z-index: 999; cursor: pointer; transition: transform .2s; }
 .chat-fab:hover { transform: scale(1.05); }
 .chat-fab-badge { position: absolute; top: -4px; right: -4px; background: #EF4444; color: white; font-size: .75rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
@@ -192,7 +193,7 @@ footer.site { text-align: center; padding: 1.5rem 1rem 5rem; font-size: .9rem; m
 
 
 /* =========================================
-   MEDIA QUERIES (UNTUK TABLET & LAPTOP)
+   MEDIA QUERIES (TABLET & LAPTOP)
    ========================================= */
 
 /* Tablet (>= 700px) */
@@ -205,7 +206,7 @@ footer.site { text-align: center; padding: 1.5rem 1rem 5rem; font-size: .9rem; m
   .hero h2 { font-size: 1.5rem; }
   main { padding: 1.5rem; }
   .header-inner, .hero { padding-left: 1.5rem; padding-right: 1.5rem; }
-  #weekGrid { grid-template-columns: repeat(7, 1fr); } /* Kembali 7 hari */
+  #weekGrid { grid-template-columns: repeat(7, 1fr); }
 }
 
 /* Laptop (>= 1000px) */
@@ -222,7 +223,7 @@ footer.site { text-align: center; padding: 1.5rem 1rem 5rem; font-size: .9rem; m
   .toast { bottom: 1.5rem; }
 }
 
-/* Penyesuaian saat teks dibesarkan (Besar / Sangat Besar) */
+/* Penyesuaian saat teks dibesarkan */
 html.fs-large .grid-2, html.fs-large .grid-3, html.fs-large .grid-4,
 html.fs-xlarge .grid-2, html.fs-xlarge .grid-3, html.fs-xlarge .grid-4 { grid-template-columns: 1fr; }
 html.fs-large #weekGrid { grid-template-columns: repeat(4, 1fr); }
