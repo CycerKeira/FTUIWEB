@@ -125,7 +125,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
 .card p { font-size: .95rem; color: var(--muted); }
 .stat { background: var(--card); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); border: 1px solid var(--border); }
 .stat .label { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-.stat .value { font-size: 1.5rem; font-weight: 800; margin: .35rem 0; }
+.stat .value { font-size: 1.5rem; font-weight: 800; margin: .35rem 0; display: flex; align-items: center; gap: 5px; }
 .stat .note { font-size: .85rem; color: var(--muted); }
 .icon { width: 2.6rem; height: 2.6rem; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: .75rem; }
 .icon.gold { background: #FFF3C4; } .icon.green { background: #CDEBD8; } .icon.blue { background: #D6E7F5; } .icon.yellow { background: #FFF3C4; }
@@ -149,7 +149,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 1rem; min-height: 60vh; }
 
 /* ===== SUPPORT & ACCORDION ===== */
 .support-item { background: var(--card); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; border: 1px solid var(--border); display: flex; gap: .85rem; align-items: flex-start; width: 100%; }
-.support-item .emoji { font-size: 1.7rem; flex-shrink: 0; }
+.support-img { width: 60px; height: 60px; object-fit: contain; flex-shrink: 0; } /* STYLING GAMBAR BARU */
 .support-item h4 { margin-bottom: .35rem; font-size: 1.02rem; }
 .support-item p { color: var(--muted); font-size: .95rem; }
 .accordion-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: .5rem; overflow: hidden; width: 100%; }
